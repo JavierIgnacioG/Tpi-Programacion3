@@ -1,0 +1,216 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #34495e 0%, #3f4b57 100%);
+}
+
+/* Navbar*/
+.top-navbar {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.top-navbar .logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-navbar .logo-img {
+    height: 50px;
+    width: auto;
+}
+
+.top-navbar .logo-text {
+    color: white;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin: 0;
+}
+
+.top-navbar .nav-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.top-navbar .btn {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+
+.btn-login-top {
+    background-color: transparent;
+    color: white;
+    border: 2px solid white;
+}
+
+.btn-login-top:hover {
+    background-color: rgb(235, 228, 228);
+    color: #000000;
+}
+
+.btn-register-top {
+    background-color: rgb(213, 226, 214);
+    color: white;
+}
+
+.btn-register-top:hover {
+    background-color: rgb(191, 219, 194);
+    color: #000000;
+}
+
+/*Login*/
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 100px 20px 20px;
+}
+
+.login-box {
+    background-color: white;
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    width: 100%;
+    max-width: 450px;
+}
+
+.login-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.login-header h1 {
+    font-size: 2rem;
+    color: #2c3e50;
+    margin-bottom: 10px;
+}
+
+.login-header p {
+    color: #7f8c8d;
+    font-size: 1rem;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/*Inputs*/
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #2c3e50;
+}
+
+.form-group input {
+    padding: 12px;
+    border: 2px solid #e0e0e0;
+    border-radius: 5px;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.form-group input:focus {
+    outline: none;
+}
+
+/*Boton*/
+.btn-submit {
+    background: rgb(213, 226, 214);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.btn-submit:hover {
+    transform: translateY(-2px);
+}
+
+.btn-submit:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+/*error*/
+.error-message {
+    background-color: #e74c3c;
+    color: white;
+    padding: 12px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+/*links*/
+.links {
+    margin-top: 20px;
+    text-align: center;
+}
+
+.links p {
+    margin: 10px 0;
+    color: #7f8c8d;
+}
+
+.links a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.links a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .top-navbar {
+        padding: 15px 20px;
+    }
+
+    .top-navbar .logo-text {
+        font-size: 1.5rem;
+    }
+
+    .top-navbar .nav-buttons {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .login-box {
+        padding: 30px 20px;
+    }
+
+    .login-header h1 {
+        font-size: 1.5rem;
+    }
+}

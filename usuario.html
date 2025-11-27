@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Usuario - RentCar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/usuario.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h2>
+                    <img src="img/logo/rentcar.png" alt="RentCar" class="logo-img">
+                </h2>
+            </div>
+            <div class="nav-links">
+                <span id="userName" class="user-name"></span>
+                <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="user-container">
+        <aside class="sidebar">
+            <ul class="menu">
+                <li><a href="#/buscar" class="menu-item active">
+                        <img src="img/icons/menu/user/lupa2.png" class="menu-icon">
+                        Buscar Autos
+                    </a>
+                </li>
+                <li><a href="#/reservas" class="menu-item">
+                        <img src="img/icons/menu/user/res.png" class="menu-icon">
+                        Mis Reservas
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <!--Buscar Autos-->
+            <section id="buscar" class="content-section active">
+                <h1>Buscar Autos Disponibles</h1>
+                
+                <div class="search-filters">
+                    <input type="text" id="searchInput" placeholder="Buscar por marca o modelo..." class="search-input">
+                    <button onclick="searchCars()" class="btn-search">Buscar</button>
+                    <button onclick="clearSearch()" class="btn-clear">Limpiar</button>
+                </div>
+
+                <div id="carsGrid" class="cars-grid">
+                    <!--Llenar-->
+                </div>
+            </section>
+
+            <!--Mis Reservas-->
+            <section id="reservas" class="content-section">
+                <h1>Mis Reservas</h1>
+                
+                <div id="reservasList" class="reservas-list">
+                    <!--Llenar-->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!--Ver detalles-->
+    <div id="detalleModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeDetalleModal()">&times;</span>
+            <div id="detalleContent" class="detalle-container">
+                <!--Llenar-->
+            </div>
+        </div>
+    </div>
+
+    <!--Reservar-->
+    <div id="reservarModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeReservarModal()">&times;</span>
+            <h2>Reservar Auto</h2>
+            
+            <div id="carDetails" class="car-details">
+                <!--Llenar-->
+            </div>
+
+            <form id="reservarForm">
+                <input type="hidden" id="selectedCarId">
+                <input type="hidden" id="selectedCarPrice">
+                
+                <div class="form-group">
+                    <label for="fechaInicio">Fecha de Inicio</label>
+                    <input type="date" id="fechaInicio" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="fechaFin">Fecha de Fin</label>
+                    <input type="date" id="fechaFin" required>
+                </div>
+
+                <div class="total-display">
+                    <h3>Total a Pagar: $<span id="totalAmount">0</span></h3>
+                    <p id="daysCount"></p>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Confirmar Reserva</button>
+                    <button type="button" onclick="closeReservarModal()" class="btn-cancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script type="module" src="js/router.js"></script>
+    <script src="js/usuario/buscarAutos.js"></script>
+    <script src="js/usuario/reservar.js"></script>
+    <script src="js/usuario/misReservas.js"></script>
+</body>
+</html>

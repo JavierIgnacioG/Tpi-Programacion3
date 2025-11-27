@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador - RentCar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo/rentcar.png" alt="RentCar Admin" class="logo-img">
+            </div>
+            <div class="nav-links">
+                <span id="userName" class="user-name"></span>
+                <button onclick="logout()" class="btn-logout">Cerrar Sesión</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <aside class="sidebar">
+            <li>
+                    <a href="#/dashboard" class="menu-item active">
+                        <img src="img/icons/menu/admin/home.png" class="menu-icon">
+                        Home
+                    </a>
+                </li>
+                <li>
+                    <a href="#/cars" class="menu-item">
+                        <img src="img/icons/menu/admin/autos.png" class="menu-icon">
+                        Gestion Autos
+                    </a>
+                </li>
+                <li>
+                    <a href="#/rentals" class="menu-item">
+                        <img src="img/icons/menu/admin/res.png" class="menu-icon">
+                        Reservas
+                    </a>
+                </li>
+                <li>
+                    <a href="#/users" class="menu-item">
+                        <img src="img/icons/menu/admin/users.png" class="menu-icon">
+                        Gestion Usuarios
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+
+            <!--Dashboard-->
+
+            <section id="dashboard" class="content-section active">
+                <h1>Dashboard</h1>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="img/icons/auto.jpg" alt="car logo" class="icon-img">
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCars">0</h3>
+                            <p>Total Autos</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="img/icons/25643.png" alt="car logo" class="icon-img">
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="availableCars">0</h3>
+                            <p>Autos Disponibles</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="img/icons/2907544.png" alt="car logo" class="icon-img">
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalRentals">0</h3>
+                            <p>Total Reservas</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <img src="img/icons/74577.png" alt="car logo" class="icon-img">
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Usuarios</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h2>Estado de Alquileres</h2>
+                    <canvas id="rentalsChart"></canvas>
+                </div>
+            </section>
+
+            <!--Autos-->
+            <section id="cars" class="content-section">
+                <div class="section-header">
+                    <h1>Gestión de Autos</h1>
+                    <button onclick="showAddCarModal()" class="btn-add">+ Agregar Auto</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="carsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Marca</th>
+                                <th>Modelo</th>
+                                <th>Precio/Día</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="carsTableBody">
+                            <!--Llenar -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!--Reservas-->
+            <section id="rentals" class="content-section">
+                <h1>Gestión de Reservas</h1>
+                
+                <div class="table-container">
+                    <table id="rentalsTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Usuario</th>
+                                <th>Auto</th>
+                                <th>Fecha Inicio</th>
+                                <th>Fecha Fin</th>
+                                <th>Total</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rentalsTableBody">
+                            <!--Llenar-->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!--Usuarios-->
+            <section id="users" class="content-section">
+                <div class="section-header">
+                    <h1>Gestión de Usuarios</h1>
+                    <button onclick="showAddUserModal()" class="btn-add">+ Agregar Usuario</button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="usersTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Rol</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody">
+                            <!--Llenar-->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!--Agregar/Editar Auto-->
+    <div id="carModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeCarModal()">&times;</span>
+            <h2 id="carModalTitle">Agregar Auto</h2>
+            <form id="carForm">
+                <input type="hidden" id="carId">
+                <div class="form-group">
+                    <label for="marca">Marca</label>
+                    <input type="text" id="marca" required>
+                </div>
+                <div class="form-group">
+                    <label for="modelo">Modelo</label>
+                    <input type="text" id="modelo" required>
+                </div>
+                <div class="form-group">
+                    <label for="precioDia">Precio por Día ($)</label>
+                    <input type="number" id="precioDia" required min="0">
+                </div>
+                <div class="form-group">
+                    <label for="imagen">Direccion de Imagen</label>
+                    <input type="text" id="imagen" placeholder="img/autos/Auto.jpg">
+                    <small style="color: #7f8c8d;">opcional</small>
+                </div>
+                <div class="form-group">
+                    <label for="disponible">Estado</label>
+                    <select id="disponible" required>
+                        <option value="true">Disponible</option>
+                        <option value="false">No Disponible</option>
+                        <option value="reparacion">En Reparación</option>
+                        <option value="alquilado">Alquilado</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Guardar</button>
+                    <button type="button" onclick="closeCarModal()" class="btn-cancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!--Agregar/Editar Usuario -->
+    <div id="userModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeUserModal()">&times;</span>
+            <h2 id="userModalTitle">Agregar Usuario</h2>
+            <form id="userForm">
+                <input type="hidden" id="userId">
+                <div class="form-group">
+                    <label for="userNombre">Nombre</label>
+                    <input type="text" id="userNombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmail">Email</label>
+                    <input type="email" id="userEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPassword">Contraseña</label>
+                    <input type="password" id="userPassword" required minlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="userRole">Rol</label>
+                    <select id="userRole" required>
+                        <option value="usuario">Usuario</option>
+                        <option value="admin">Admin</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn-submit">Guardar</button>
+                    <button type="button" onclick="closeUserModal()" class="btn-cancel">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script type="module" src="js/router.js"></script>
+    <script src="js/admin/dashboard.js"></script>
+    <script src="js/admin/cars.js"></script>
+    <script src="js/admin/rentals.js"></script>
+    <script src="js/admin/users.js"></script>
+</body>
+</html>
